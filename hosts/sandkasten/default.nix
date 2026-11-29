@@ -4,6 +4,7 @@
   imports = [
     ./firewall.nix
     ./sandkasten.nix
+    ./time-client.nix
   ];
 
   filesystems.defaultLayout = true;

@@ -5,6 +5,7 @@
     ./backend
     ./firewall.nix
     ./sandbox.nix
+    ./time-source.nix
   ];
 
   # Test services and maintenance timers use their normal startup after reboot.
