@@ -58,6 +58,9 @@ in
           # allow ssh from prod
           "ip saddr ${env.host.prod} tcp dport 22 accept"
 
+          # allow ntp from sandkasten (hosts/test/time-source.nix)
+          "ip saddr ${env.host.sandkasten} udp dport 123 accept"
+
           allow_http
         ];
       };
