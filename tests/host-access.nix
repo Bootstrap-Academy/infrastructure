@@ -78,8 +78,7 @@ testers.runNixOSTest {
         for client in ("skills", "events", "jobs", "challenges"):
             machine.succeed(f"systemctl start {client}.service")
     with subtest("cache cannot be reached through the VM network address"):
-        machine.succeed("ss -lnt 'sport = :6379' | grep -F 127.0.0.1:6379")
-        machine.succeed("! ss -lnt 'sport = :6379' | grep -E '0.0.0.0:6379|\[::\]:6379'")
+        machine.succeed("ss -H -lnt 'sport = :6379' | awk '{n++; if ($4 != \"127.0.0.1:6379\") bad=1} END {exit (n == 0 || bad)}'")
     with subtest("administrators and normal operator accounts keep daemon access"):
         machine.succeed("nix --extra-experimental-features nix-command store ping --store daemon")
         machine.succeed("runuser -u test-operator -- nix --extra-experimental-features nix-command store ping --store daemon")

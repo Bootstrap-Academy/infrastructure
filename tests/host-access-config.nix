@@ -92,19 +92,21 @@ let
           "jobs"
           "challenges"
         ];
-    "service cache files restart every consumer including workers" =
+    "cache template changes restart APIs and workers without starting maintenance" =
       lib.all
         (
-          unit:
-          builtins.elem "${unit}.service" cfg.sops.templates."academy-backend/redis-challenges".restartUnits
+          client:
+          cfg.sops.templates."academy-backend/redis-${client}".restartUnits == [ "academy-${client}.service" ]
         )
-        (
-          cfg.academy.backend.codingExecution.workerUnits
-          ++ [
-            "academy-challenges"
-            "academy-challenges-sweep-deleted-users"
-          ]
-        );
+        [
+          "skills"
+          "events"
+          "jobs"
+        ]
+      &&
+        cfg.sops.templates."academy-backend/redis-challenges".restartUnits == map (
+          unit: "${unit}.service"
+        ) ([ "academy-challenges" ] ++ cfg.academy.backend.codingExecution.workerUnits);
     "Test daemon keeps trusted automation and normal login accounts" =
       lib.all (account: builtins.elem account logins)
         [

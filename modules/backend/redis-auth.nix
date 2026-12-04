@@ -25,11 +25,7 @@ let
     [ "academy-${client}" ] ++ lib.optional (client != "jobs") "academy-${client}-sweep-deleted-users";
   template = client: "academy-backend/redis-${client}";
   workers = config.academy.backend.codingExecution.workerUnits;
-  challengeUnits = [
-    "academy-challenges"
-    "academy-challenges-sweep-deleted-users"
-  ]
-  ++ workers;
+  challengeUnits = [ "academy-challenges" ] ++ workers;
 in
 {
   options.academy.backend.redisAuthentication = {
@@ -67,7 +63,9 @@ in
           value = {
             content = common + "\nREDIS_URL=${redisUrl client}\n";
             mode = "0400";
-            restartUnits = map (unit: "${unit}.service") (units client);
+            # Sweeps read the file on their next timer run. Restarting an inactive
+            # oneshot during activation would start a deletion job immediately.
+            restartUnits = [ "academy-${client}.service" ];
           };
         }) pythonClients
       )
