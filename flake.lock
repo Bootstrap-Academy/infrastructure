@@ -7,17 +7,17 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1794746510,
-        "narHash": "sha256-VHkGv5CcKv7eCn+ldUlSaLBp2EQfsctBzEH53CHByXk=",
+        "lastModified": 1796078311,
+        "narHash": "sha256-5p34ygayvmbsDBsNBNgpf9sUZAy7ZzO/sqQXkjeVAQ0=",
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "58c74783e614306542ac6c960cbaea34fd278b95",
+        "rev": "a266a6ccdd8f38b153a07a92c2e02d05329b591b",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "58c74783e614306542ac6c960cbaea34fd278b95",
+        "rev": "a266a6ccdd8f38b153a07a92c2e02d05329b591b",
         "type": "github"
       }
     },
