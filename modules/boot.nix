@@ -1,4 +1,4 @@
-{ pkgs-kernel, ... }:
+{ pkgs, ... }:
 
 {
   boot.loader = {
@@ -8,9 +8,9 @@
 
   console.enable = false;
 
-  # The kernel comes from a newer nixos-26.05 revision than the rest of the system: 7.2.13 carries the
-  # fix for CVE-2026-98432 (fixed in 7.2.10). Back to pkgs.linuxPackages_latest with the next nixpkgs update.
-  boot.kernelPackages = pkgs-kernel.linuxPackages_7_2;
+  # Newest kernel series of the nixpkgs input: it follows the channel with every nixpkgs update, including the move to
+  # the next series when the current one reaches its end of life upstream (7.2 did, nixos-26.05 no longer has it).
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   security.lockKernelModules = true;
 }
