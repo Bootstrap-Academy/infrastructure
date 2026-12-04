@@ -79,6 +79,12 @@
         # This might create errors
         # proxy_cookie_path / "/; secure; HttpOnly; SameSite=strict";
 
+        # recommendedTlsSettings lists all groups in one OpenSSL group tuple ("X25519MLKEM768:X25519:…"), so the
+        # server takes the first key share the client sends and negotiates X25519 with clients that lead with it.
+        # X25519MLKEM768 in a tuple of its own makes OpenSSL prefer it and ask for it with a HelloRetryRequest
+        # from every client that supports it. This later directive replaces the group list set above.
+        ssl_conf_command Groups "X25519MLKEM768/X25519:P-256:P-384";
+
         log_format prometheus '${config.monitoring.nginxLogFormat}';
         access_log /var/log/nginx/prometheus.log prometheus;
         access_log /var/log/nginx/access.log combined;
