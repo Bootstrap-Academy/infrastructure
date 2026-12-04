@@ -23,7 +23,9 @@ On a system with [Nix](https://nixos.org/) installed, enter a dev shell using `n
 To connect to the database, run the postgres administration commands as the `postgres` user (e.g. `sudo -u postgres psql`).
 
 ### Redis
-To connect to redis, run the `redis-cli` command.
+To connect to redis, run the `redis-cli` command. Test's shared TCP cache is bound to loopback and requires its runtime SOPS password. `modules/backend/redis-auth.nix` supplies the private client environment files; passwords must never be passed as command-line arguments or printed.
+
+`nix build .#host-access-config-tests` checks the effective API, worker and maintenance-unit configuration. `nix build .#host-access-tests` checks authentication and build-daemon access in a VM.
 
 ## Retention
 

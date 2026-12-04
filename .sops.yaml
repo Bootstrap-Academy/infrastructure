@@ -15,7 +15,7 @@ creation_rules:
     key_groups:
       - age: [*admin_defelo, *admin_morpheus, *host_sandkasten]
         pgp: [*admin_nico]
-  - path_regex: hosts/test/secrets\.yml$
+  - path_regex: hosts/test/(secrets|redis-auth)\.yml$
     key_groups:
       - age: [*admin_defelo, *admin_morpheus, *host_test]
         pgp: [*admin_nico]
