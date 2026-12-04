@@ -23,11 +23,11 @@
     challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/f242b79efccdeae5ac784fd05a67c1e668e7bec0";
     backend.url = "github:Bootstrap-Academy/backend/58c74783e614306542ac6c960cbaea34fd278b95";
 
-    skills-ms-develop.url = "github:Bootstrap-Academy/skills-ms/5edd6e338792469e9ed071150a279a59ae5153d1";
-    jobs-ms-develop.url = "github:Bootstrap-Academy/jobs-ms/939b8eabc749f0a2565f1b3399f9c8de2348cf52";
-    events-ms-develop.url = "github:Bootstrap-Academy/events-ms/76c4d9a2b7cf7a90786c0a6c7395b85fb899e975";
-    challenges-ms-develop.url = "github:Bootstrap-Academy/challenges-ms/f242b79efccdeae5ac784fd05a67c1e668e7bec0";
-    backend-develop.url = "github:Bootstrap-Academy/backend/0699cf7ac7001941b4d7034a04bc10d3039897a3";
+    skills-ms-develop.url = "github:Bootstrap-Academy/skills-ms/82b8698ac12e759dc869deeb585e2712e5043c5e";
+    jobs-ms-develop.url = "github:Bootstrap-Academy/jobs-ms/7e4395413b33f44f7c4fa6d5cb4ed76e8abbd24a";
+    events-ms-develop.url = "github:Bootstrap-Academy/events-ms/04a669782340918737feaa588ba8d6f2221993fd";
+    challenges-ms-develop.url = "github:Bootstrap-Academy/challenges-ms/d8777e4d408361eabaf47969072209b5f6a7e703";
+    backend-develop.url = "github:Bootstrap-Academy/backend/abc977b20f945a287c7456a1f119c81c2d95c3fb";
   };
 
   outputs =

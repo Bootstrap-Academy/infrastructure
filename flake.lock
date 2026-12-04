@@ -28,17 +28,17 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1794046402,
-        "narHash": "sha256-9U2lUfXvwlDpFjYextvPocfIbSw0wj6JGuM3Mf9cT10=",
+        "lastModified": 1796390042,
+        "narHash": "sha256-cE8EjkWsYmHL/bYMR64JkhfLdQZe+t9j2z3dO1uov9s=",
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "0699cf7ac7001941b4d7034a04bc10d3039897a3",
+        "rev": "abc977b20f945a287c7456a1f119c81c2d95c3fb",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "0699cf7ac7001941b4d7034a04bc10d3039897a3",
+        "rev": "abc977b20f945a287c7456a1f119c81c2d95c3fb",
         "type": "github"
       }
     },
@@ -142,17 +142,17 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1795926000,
-        "narHash": "sha256-5OZsuQSajdSMI4Q2ToCEjUecaoaQ694zT9zzIXmE32M=",
+        "lastModified": 1796384334,
+        "narHash": "sha256-8rbhWlk9ZmXN9Ww5FA/iOQLVdGfdyPHNCdKBnsHnkGo=",
         "owner": "Bootstrap-Academy",
         "repo": "challenges-ms",
-        "rev": "f242b79efccdeae5ac784fd05a67c1e668e7bec0",
+        "rev": "d8777e4d408361eabaf47969072209b5f6a7e703",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "challenges-ms",
-        "rev": "f242b79efccdeae5ac784fd05a67c1e668e7bec0",
+        "rev": "d8777e4d408361eabaf47969072209b5f6a7e703",
         "type": "github"
       }
     },
@@ -328,17 +328,17 @@
         "poetry2nix": "poetry2nix_2"
       },
       "locked": {
-        "lastModified": 1795197187,
-        "narHash": "sha256-bylAZrj7Fc8IkUE95uKqBPJcRGKARZdv657W3/k6ujw=",
+        "lastModified": 1796390045,
+        "narHash": "sha256-EAH7TobeVfFrltAe2TrrjEI6mvpJLUpTBUOwTvkHbFQ=",
         "owner": "Bootstrap-Academy",
         "repo": "events-ms",
-        "rev": "76c4d9a2b7cf7a90786c0a6c7395b85fb899e975",
+        "rev": "04a669782340918737feaa588ba8d6f2221993fd",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "events-ms",
-        "rev": "76c4d9a2b7cf7a90786c0a6c7395b85fb899e975",
+        "rev": "04a669782340918737feaa588ba8d6f2221993fd",
         "type": "github"
       }
     },
@@ -821,17 +821,17 @@
         "poetry2nix": "poetry2nix_4"
       },
       "locked": {
-        "lastModified": 1795197191,
-        "narHash": "sha256-TqMKufJ7tstqlECwye1/cG40+niv5FcvM1d8rUOPUeI=",
+        "lastModified": 1796390050,
+        "narHash": "sha256-e9UUyciUxAxE3hR0rHIzjVZOZf8Eoqg1RuwZp1eVkdI=",
         "owner": "Bootstrap-Academy",
         "repo": "jobs-ms",
-        "rev": "939b8eabc749f0a2565f1b3399f9c8de2348cf52",
+        "rev": "7e4395413b33f44f7c4fa6d5cb4ed76e8abbd24a",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "jobs-ms",
-        "rev": "939b8eabc749f0a2565f1b3399f9c8de2348cf52",
+        "rev": "7e4395413b33f44f7c4fa6d5cb4ed76e8abbd24a",
         "type": "github"
       }
     },
@@ -2021,17 +2021,17 @@
         "poetry2nix": "poetry2nix_6"
       },
       "locked": {
-        "lastModified": 1795197183,
-        "narHash": "sha256-KS0PCWs+Irpe8nqnA26HUq0OD1hmhmoX3biaAraVtAo=",
+        "lastModified": 1796384341,
+        "narHash": "sha256-KvcrWNfl/LCgSuCC1byEF73CIMfkDnaBGqWrxXGqWN8=",
         "owner": "Bootstrap-Academy",
         "repo": "skills-ms",
-        "rev": "5edd6e338792469e9ed071150a279a59ae5153d1",
+        "rev": "82b8698ac12e759dc869deeb585e2712e5043c5e",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "skills-ms",
-        "rev": "5edd6e338792469e9ed071150a279a59ae5153d1",
+        "rev": "82b8698ac12e759dc869deeb585e2712e5043c5e",
         "type": "github"
       }
     },
