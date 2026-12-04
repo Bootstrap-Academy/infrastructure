@@ -1,4 +1,9 @@
-{ config, env, ... }:
+{
+  config,
+  env,
+  lib,
+  ...
+}:
 
 {
   imports = [
@@ -7,6 +12,20 @@
     ./sandbox.nix
     ./time-source.nix
   ];
+
+  academy.backend.redisAuthentication = {
+    enable = true;
+    sopsFile = ./redis-auth.yml;
+  };
+
+  # Keep administrator and normal login accounts, including trusted automation.
+  # Service accounts cannot use the privileged daemon to run host-network builds.
+  nix.settings.allowed-users = lib.unique (
+    config.nix.settings.trusted-users
+    ++ [ "@wheel" ]
+    ++ lib.optional (config.users.groups ? nix-users) "@nix-users"
+    ++ builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users)
+  );
 
   # Test services and maintenance timers use their normal startup after reboot.
   academy.releaseHold = false;
@@ -56,8 +75,13 @@
     };
   };
 
-  sops.secrets = {
-    "ssh/private-key".path = "/root/.ssh/id_ed25519";
-    "backup/box/repository-password" = { };
+  sops = {
+    # Post-quantum (ML-KEM-768 + X25519) host identity for this host's SOPS files.
+    # age recipients derived from the ed25519 host key are X25519 only.
+    age.keyFile = "/persistent/cache/sops-nix/age-pq-key.txt";
+    secrets = {
+      "ssh/private-key".path = "/root/.ssh/id_ed25519";
+      "backup/box/repository-password" = { };
+    };
   };
 }

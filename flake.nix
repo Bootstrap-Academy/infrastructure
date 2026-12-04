@@ -88,6 +88,8 @@
     in
     {
       packages = eachSystem (pkgs: {
+        host-access-tests = pkgs.callPackage ./tests/host-access.nix { inherit self; };
+        host-access-config-tests = pkgs.callPackage ./tests/host-access-config.nix { inherit self; };
         profile-publication-tests = pkgs.callPackage ./tests/profile-publication.nix { inherit self; };
         profile-publication-config-tests = pkgs.callPackage ./tests/profile-publication-config.nix {
           inherit self;
@@ -113,6 +115,8 @@
             devShells = pkgs.linkFarm "checks-devShells" self.devShells.${pkgs.stdenv.hostPlatform.system};
           in
           pkgs.linkFarmFromDrvs "checks" [
+            self.packages.${pkgs.stdenv.hostPlatform.system}.host-access-tests
+            self.packages.${pkgs.stdenv.hostPlatform.system}.host-access-config-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.private-lesson-header-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.lesson-package-header-tests
             hosts

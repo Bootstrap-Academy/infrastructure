@@ -11,6 +11,7 @@
     ./private-content.nix
     ./profile-publication.nix
     ./redis.nix
+    ./redis-auth.nix
   ];
 
   options.academy.backend = {
