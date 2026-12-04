@@ -75,8 +75,13 @@
     };
   };
 
-  sops.secrets = {
-    "ssh/private-key".path = "/root/.ssh/id_ed25519";
-    "backup/box/repository-password" = { };
+  sops = {
+    # Post-quantum (ML-KEM-768 + X25519) host identity for this host's SOPS files.
+    # age recipients derived from the ed25519 host key are X25519 only.
+    age.keyFile = "/persistent/cache/sops-nix/age-pq-key.txt";
+    secrets = {
+      "ssh/private-key".path = "/root/.ssh/id_ed25519";
+      "backup/box/repository-password" = { };
+    };
   };
 }
