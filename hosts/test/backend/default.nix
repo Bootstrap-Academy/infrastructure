@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   backend-develop,
   ...
 }:
@@ -34,6 +35,9 @@ in
     logLevel = "info,academy=debug";
 
     renderDaemon.port = 8200;
+    # Chromium of the host's nixpkgs input instead of the one pinned with the backend's own nixpkgs, so it is updated
+    # with the system packages (security updates of the hosts).
+    renderDaemon.chromePackage = lib.mkForce pkgs.ungoogled-chromium;
 
     extraConfigFiles = [ config.sops.templates."academy-backend/config".path ];
     settings = {

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   backend,
   ...
 }:
@@ -27,6 +28,9 @@ in
     extraConfigFiles = [ config.sops.templates."academy-backend/config".path ];
 
     renderDaemon.port = 8200;
+    # Chromium of the host's nixpkgs input instead of the one pinned with the backend's own nixpkgs, so it is updated
+    # with the system packages (security updates of the hosts).
+    renderDaemon.chromePackage = lib.mkForce pkgs.ungoogled-chromium;
 
     # https://github.com/Bootstrap-Academy/backend/blob/develop/config.toml
     settings = {
