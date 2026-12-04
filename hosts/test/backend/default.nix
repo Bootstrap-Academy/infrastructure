@@ -220,7 +220,6 @@ in
     secrets = {
       "academy-backend/jwt-secret" = { };
       "academy-backend/recaptcha-secret" = { };
-      "academy-backend/smtp-password" = { };
 
       "academy-backend/auth-ms/oauth/github-secret" = { };
       "academy-backend/auth-ms/oauth/discord-secret" = { };
