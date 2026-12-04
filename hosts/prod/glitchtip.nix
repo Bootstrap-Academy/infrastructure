@@ -1,6 +1,7 @@
 {
   config,
   env,
+  lib,
   nixpkgs-glitchtip,
   pkgs-glitchtip,
   ...
@@ -31,6 +32,11 @@ in
       GLITCHTIP_UPTIME_ALLOW_PRIVATE_IPS = true;
     };
   };
+
+  # GlitchTip connects over the local socket with peer authentication; its role needs no password.
+  systemd.services.postgresql-setup.script = lib.mkAfter ''
+    psql -tAc 'ALTER ROLE glitchtip PASSWORD NULL'
+  '';
 
   services.nginx.virtualHosts.${domain} = {
     forceSSL = true;
