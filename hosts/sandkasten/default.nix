@@ -20,4 +20,7 @@
   deploy-sh.buildCache = "/persistent/cache/deploy-sh/sandkasten";
 
   users.users.root.openssh.authorizedKeys.keys = [ env.ssh-key.prod ];
+
+  # All SSH clients of this host speak hybrid post-quantum key exchange (modules/ssh.nix).
+  academy.ssh.postQuantumOnly = true;
 }

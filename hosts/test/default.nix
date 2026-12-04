@@ -48,6 +48,9 @@
 
   users.users.root.openssh.authorizedKeys.keys = [ env.ssh-key.prod ];
 
+  # All SSH clients of this host speak hybrid post-quantum key exchange (modules/ssh.nix).
+  academy.ssh.postQuantumOnly = true;
+
   backup.targets = {
     box = {
       repository = "sftp://u381435@u381435.your-storagebox.de:23/backups/test";
