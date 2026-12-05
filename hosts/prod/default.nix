@@ -46,8 +46,13 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEvpmCYjNbdJ+TsrwagVGfu6pTNQrlvg9vZuKh9Xr/J8";
   };
 
-  sops.secrets = {
-    "ssh/private-key".path = "/root/.ssh/id_ed25519";
-    "backup/box/repository-password" = { };
+  sops = {
+    # Post-quantum (ML-KEM-768 + X25519) host identity for this host's secrets.yml and grafana-runtime-key.yml.
+    # age recipients derived from the ed25519 host key are X25519 only.
+    age.keyFile = "/persistent/cache/sops-nix/age-pq-key.txt";
+    secrets = {
+      "ssh/private-key".path = "/root/.ssh/id_ed25519";
+      "backup/box/repository-password" = { };
+    };
   };
 }
