@@ -4,20 +4,21 @@
       "inputs": {
         "devenv": "devenv",
         "fenix": "fenix",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "nixpkgs-clorinde": "nixpkgs-clorinde"
       },
       "locked": {
-        "lastModified": 1794746510,
-        "narHash": "sha256-VHkGv5CcKv7eCn+ldUlSaLBp2EQfsctBzEH53CHByXk=",
+        "lastModified": 1796414686,
+        "narHash": "sha256-bsImg5D5T5gw3Jn4lpgD79e4LuC3ZXr4e40i9jsPw5Q=",
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "58c74783e614306542ac6c960cbaea34fd278b95",
+        "rev": "021aec88d595e455d15be7ff73387045e97c87fa",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "58c74783e614306542ac6c960cbaea34fd278b95",
+        "rev": "021aec88d595e455d15be7ff73387045e97c87fa",
         "type": "github"
       }
     },
@@ -26,7 +27,7 @@
         "devenv": "devenv_2",
         "fenix": "fenix_2",
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs-clorinde": "nixpkgs-clorinde"
+        "nixpkgs-clorinde": "nixpkgs-clorinde_2"
       },
       "locked": {
         "lastModified": 1796397119,
@@ -840,7 +841,7 @@
       "inputs": {
         "fenix": "fenix_5",
         "nixpkgs": "nixpkgs_21",
-        "nixpkgs-clorinde": "nixpkgs-clorinde_2"
+        "nixpkgs-clorinde": "nixpkgs-clorinde_3"
       },
       "locked": {
         "lastModified": 1796397109,
@@ -1206,6 +1207,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-clorinde_3": {
+      "locked": {
+        "lastModified": 1779560665,
+        "narHash": "sha256-tpyBcxPpcQb8ukyNF7DoCwfSY3VPsxHoYwj00Cayv5o=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "type": "github"
+      }
+    },
     "nixpkgs-csharp": {
       "locked": {
         "lastModified": 1732350895,
@@ -1447,11 +1464,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1779560665,
-        "narHash": "sha256-tpyBcxPpcQb8ukyNF7DoCwfSY3VPsxHoYwj00Cayv5o=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
