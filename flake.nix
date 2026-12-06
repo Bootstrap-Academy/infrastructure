@@ -11,10 +11,7 @@
     };
     disko.url = "github:nix-community/disko";
     impermanence.url = "github:nix-community/impermanence";
-    sandkasten = {
-      url = "github:Bootstrap-Academy/sandkasten/97de259259d33b6fb7bbbf0d6db94b037d189b53";
-      inputs.radicle-update.url = "github:Bootstrap-Academy/radicle-update/52d7120369f13918076855823fd042f540e8f97b";
-    };
+    sandkasten.url = "github:Bootstrap-Academy/sandkasten/2f82f671375abaf021fc9d9db70d60d094dba25a";
     llm-ms.url = "github:Bootstrap-Academy/llm-ms/2cf53af65491447cf80ed60155f034bd45d5ee26";
 
     skills-ms.url = "github:Bootstrap-Academy/skills-ms/ffd0d031554cac2fdce0916ac8fbbed17b0367e8";

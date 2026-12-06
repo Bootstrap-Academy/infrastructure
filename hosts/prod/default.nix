@@ -14,6 +14,13 @@
     ./wireguard.nix
   ];
 
+  academy.backend.redisAuthentication = {
+    enable = true;
+    sopsFile = ./redis-auth.yml;
+  };
+
+  academy.nixDaemonAccess.restrict = true;
+
   # Normal production operation after the coordinated release is admitted.
   academy.releaseHold = false;
 

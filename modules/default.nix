@@ -14,6 +14,7 @@
     ./networking.nix
     ./nginx.nix
     ./nix.nix
+    ./nix-daemon-access.nix
     ./pkgs.nix
     ./postgres.nix
     ./qemu.nix
