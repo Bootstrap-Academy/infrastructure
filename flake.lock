@@ -160,11 +160,11 @@
     },
     "crane": {
       "locked": {
-        "lastModified": 1787326676,
-        "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
+        "lastModified": 1790899423,
+        "narHash": "sha256-THGtz65UGJU+sonZidRboyCMk+9DclpMF7pwL4uDV4M=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
+        "rev": "47b6b27ed9a3a9181415e4367d0c30ab2a0e0250",
         "type": "github"
       },
       "original": {
@@ -1256,16 +1256,16 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1782847189,
-        "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-25.11",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -1288,11 +1288,11 @@
     },
     "nixpkgs-unstable_2": {
       "locked": {
-        "lastModified": 1787964612,
-        "narHash": "sha256-0N9nghg3nwzX6b6qc77EzjR9cu/Z+UR66FlfsCqiURs=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e8be7818e19ada32105a8af937a6a473b38167ca",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -1862,7 +1862,6 @@
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "radicle-update",
-        "rev": "52d7120369f13918076855823fd042f540e8f97b",
         "type": "github"
       }
     },
@@ -2032,17 +2031,17 @@
         "radicle-update": "radicle-update"
       },
       "locked": {
-        "lastModified": 1788474730,
-        "narHash": "sha256-B6YjJys1ts9MFojDR/yTHXcxPAnaYysLIwYrC6L+w6E=",
+        "lastModified": 1796420249,
+        "narHash": "sha256-ZAV2nbbHhbXOJKlZn7aDXeE1BhFbraYQ9NnDoa7/xGU=",
         "owner": "Bootstrap-Academy",
         "repo": "sandkasten",
-        "rev": "97de259259d33b6fb7bbbf0d6db94b037d189b53",
+        "rev": "2f82f671375abaf021fc9d9db70d60d094dba25a",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "sandkasten",
-        "rev": "97de259259d33b6fb7bbbf0d6db94b037d189b53",
+        "rev": "2f82f671375abaf021fc9d9db70d60d094dba25a",
         "type": "github"
       }
     },
