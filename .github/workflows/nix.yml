@@ -49,8 +49,8 @@ jobs:
           token: ${{ secrets.ATTIC_TOKEN }}
       - run: |
           echo >> ~/.config/nix/nix.conf
-          echo extra-substituters = https://bootstrap-academy.cachix.org https://attic.defelo.de/sandkasten https://cache.bootstrap.academy/academy >> ~/.config/nix/nix.conf
-          echo extra-trusted-public-keys = bootstrap-academy.cachix.org-1:QoTxaO9Xw868/oefU7MrrkzrbFH9sUCJwWbIqsLCjxs= sandkasten:U7kShJt9A6tZr4pZRAXHmRlxC3nmOGvfviPqKL7hROE= academy:JU67oyd32Kzh7XFkUD/rZ6I3wVT8xMtgghwBvEINGus= >> ~/.config/nix/nix.conf
+          echo extra-substituters = https://bootstrap-academy.cachix.org https://cache.bootstrap.academy/academy >> ~/.config/nix/nix.conf
+          echo extra-trusted-public-keys = bootstrap-academy.cachix.org-1:QoTxaO9Xw868/oefU7MrrkzrbFH9sUCJwWbIqsLCjxs= academy:JU67oyd32Kzh7XFkUD/rZ6I3wVT8xMtgghwBvEINGus= >> ~/.config/nix/nix.conf
       - name: Build the exact locked sources
         env:
           LLM_SOURCE_REVISION: ${{ steps.llm-source.outputs.revision }}

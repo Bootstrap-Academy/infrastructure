@@ -17,7 +17,7 @@ Follow the [coordinated release and recovery procedure](docs/COMPLIANCE-RELEASE.
 
 For profile publication, use the [ingress and recovery procedure](docs/PROFILE-PUBLICATION.md). Its preparation is disabled by default; an activated privacy policy keeps publication fenced during recovery.
 
-On a system with [Nix](https://nixos.org/) installed, enter a dev shell using `nix develop` (or use [direnv](https://github.com/direnv/direnv)) and run the `deploy` command. For more information, run `deploy --help` or refer to the [readme of deploy-sh](https://radicle.defelo.de/nodes/radicle.defelo.de/rad:z392ZFR7AcScpaQqmTKUDkDj9FWMq).
+On a system with [Nix](https://nixos.org/) installed, enter a dev shell using `nix develop` (or use [direnv](https://github.com/direnv/direnv)) and run the `deploy` command. For more information, run `deploy --help` or refer to the [readme of deploy-sh](https://github.com/Bootstrap-Academy/deploy-sh).
 
 ### PostgreSQL
 To connect to the database, run the postgres administration commands as the `postgres` user (e.g. `sudo -u postgres psql`).
