@@ -1,9 +1,4 @@
-{
-  config,
-  env,
-  lib,
-  ...
-}:
+{ config, env, ... }:
 
 {
   imports = [
@@ -18,14 +13,7 @@
     sopsFile = ./redis-auth.yml;
   };
 
-  # Keep administrator and normal login accounts, including trusted automation.
-  # Service accounts cannot use the privileged daemon to run host-network builds.
-  nix.settings.allowed-users = lib.unique (
-    config.nix.settings.trusted-users
-    ++ [ "@wheel" ]
-    ++ lib.optional (config.users.groups ? nix-users) "@nix-users"
-    ++ builtins.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users)
-  );
+  academy.nixDaemonAccess.restrict = true;
 
   # Test services and maintenance timers use their normal startup after reboot.
   academy.releaseHold = false;
