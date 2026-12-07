@@ -8,17 +8,17 @@
         "nixpkgs-clorinde": "nixpkgs-clorinde"
       },
       "locked": {
-        "lastModified": 1796414686,
-        "narHash": "sha256-bsImg5D5T5gw3Jn4lpgD79e4LuC3ZXr4e40i9jsPw5Q=",
+        "lastModified": 1796536692,
+        "narHash": "sha256-7+0I8Rt5yAGiuLMRj9BcTmXO4paTw3FKOi0gJeHAnXQ=",
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "021aec88d595e455d15be7ff73387045e97c87fa",
+        "rev": "7833aefe16b28e336a1377ee198a522fa245fb43",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "021aec88d595e455d15be7ff73387045e97c87fa",
+        "rev": "7833aefe16b28e336a1377ee198a522fa245fb43",
         "type": "github"
       }
     },
