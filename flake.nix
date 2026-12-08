@@ -107,6 +107,7 @@
         alerting-rule-tests = import ./tests/alerting-rule-tests.nix { inherit pkgs lib; };
         alerting-tests = pkgs.callPackage ./tests/alerting.nix { inherit self; };
         private-lesson-header-tests = import ./tests/private-lesson-headers.nix { inherit self; };
+        private-tunnel-tests = pkgs.callPackage ./tests/private-tunnel.nix { inherit self; };
         lesson-package-header-tests = import ./tests/lesson-package-headers.nix { inherit self; };
         checks =
           let
@@ -119,6 +120,7 @@
             self.packages.${pkgs.stdenv.hostPlatform.system}.host-access-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.host-access-config-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.private-lesson-header-tests
+            self.packages.${pkgs.stdenv.hostPlatform.system}.private-tunnel-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.lesson-package-header-tests
             hosts
             devShells
