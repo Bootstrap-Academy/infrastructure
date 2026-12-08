@@ -16,6 +16,7 @@
     ./nix.nix
     ./pkgs.nix
     ./postgres.nix
+    ./private-tunnel.nix
     ./qemu.nix
     ./release-hold.nix
     ./sandbox-hardening.nix
