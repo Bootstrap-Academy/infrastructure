@@ -9,7 +9,8 @@ testers.runNixOSTest {
   nodes.machine = { pkgs, lib, ... }: {
     imports = [
       ../modules/backup.nix
-      ../modules/filesystems.nix
+      # Only the option modules/postgres.nix reads; the disko layout itself is not needed here.
+      { options.filesystems.defaultLayout = lib.mkEnableOption "the default filesystem layout"; }
       ../modules/grafana-postgres.nix
       ../modules/postgres.nix
       self.inputs.impermanence.nixosModule
