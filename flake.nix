@@ -12,22 +12,22 @@
     disko.url = "github:nix-community/disko";
     impermanence.url = "github:nix-community/impermanence";
     sandkasten = {
-      url = "github:Bootstrap-Academy/sandkasten/97de259259d33b6fb7bbbf0d6db94b037d189b53";
+      url = "github:Bootstrap-Academy/sandkasten/8d932f07ee0d6100f1b893d232397678390c92db";
       inputs.radicle-update.url = "github:Bootstrap-Academy/radicle-update/52d7120369f13918076855823fd042f540e8f97b";
     };
-    llm-ms.url = "github:Bootstrap-Academy/llm-ms/2cf53af65491447cf80ed60155f034bd45d5ee26";
+    llm-ms.url = "github:Bootstrap-Academy/llm-ms/5d9b2202d0530646652fe2655ea843639c5a81ea";
 
     skills-ms.url = "github:Bootstrap-Academy/skills-ms/ffd0d031554cac2fdce0916ac8fbbed17b0367e8";
     jobs-ms.url = "github:Bootstrap-Academy/jobs-ms/a3f5c9367fb35514c65a2feefdd6ac61a821d967";
     events-ms.url = "github:Bootstrap-Academy/events-ms/78fdb22858668b7d74554a4cf9a249d465e01384";
-    challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/d71ad4d8693fe92b3e471fb799c9a1dd49b5bc71";
-    backend.url = "github:Bootstrap-Academy/backend/7833aefe16b28e336a1377ee198a522fa245fb43";
+    challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/8192615215d43a28fd0d86aa6a1a73e416bfd936";
+    backend.url = "github:Bootstrap-Academy/backend/ce1040d13dd872b0f2033db2df2a81f392baf857";
 
     skills-ms-develop.url = "github:Bootstrap-Academy/skills-ms/ffd0d031554cac2fdce0916ac8fbbed17b0367e8";
     jobs-ms-develop.url = "github:Bootstrap-Academy/jobs-ms/e1b4376f266061eb2704bdadb905f23648410326";
     events-ms-develop.url = "github:Bootstrap-Academy/events-ms/b6f90231350b8482b5dbf1e22d4d735b6b20ebc1";
-    challenges-ms-develop.url = "github:Bootstrap-Academy/challenges-ms/d71ad4d8693fe92b3e471fb799c9a1dd49b5bc71";
-    backend-develop.url = "github:Bootstrap-Academy/backend/6891b631a04f0ac916952be3a4919cc941288640";
+    challenges-ms-develop.url = "github:Bootstrap-Academy/challenges-ms/8192615215d43a28fd0d86aa6a1a73e416bfd936";
+    backend-develop.url = "github:Bootstrap-Academy/backend/f611c9595afb46ca4bc416e12177f3555130a85f";
   };
 
   outputs =
