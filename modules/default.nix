@@ -9,6 +9,7 @@
     ./continuous-learning-recovery.nix
     ./deploy.nix
     ./filesystems.nix
+    ./grafana-postgres.nix
     ./logging.nix
     ./monitoring.nix
     ./networking.nix
