@@ -36,6 +36,12 @@ in
       description = "UDP port WireGuard listens on, reachable only from the peers over the private network.";
     };
 
+    mtu = mkOption {
+      type = types.ints.positive;
+      # The Hetzner private network carries 1450 bytes; WireGuard needs up to 80 of them.
+      default = 1370;
+    };
+
     privateKeyFile = mkOption {
       type = types.str;
       description = "File with this host's WireGuard private key (readable by systemd-network).";
@@ -82,6 +88,7 @@ in
         netdevConfig = {
           Kind = "wireguard";
           Name = cfg.interface;
+          MTUBytes = toString cfg.mtu;
         };
         wireguardConfig = {
           PrivateKeyFile = cfg.privateKeyFile;

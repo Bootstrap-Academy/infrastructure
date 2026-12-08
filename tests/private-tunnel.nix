@@ -37,6 +37,8 @@ let
       useNetworkd = true;
       useDHCP = false;
       firewall.enable = false;
+      # Like the Hetzner private network.
+      interfaces.eth1.mtu = 1450;
       interfaces.eth1.ipv4.addresses = lib.mkForce [
         {
           address = fixtures.${name}.private;
@@ -121,6 +123,11 @@ testers.runNixOSTest {
         m.wait_for_unit("systemd-networkd.service")
         m.wait_until_succeeds("ip -4 -br addr show wg-int | grep -q 10.23.2.")
     sandkasten.wait_for_open_port(8000)
+
+    with subtest("the tunnel fits into the private network"):
+        for m in (sandkasten, prod):
+            m.succeed("ip -o link show wg-int | grep -q 'mtu 1370 '")
+        prod.wait_until_succeeds("ping -c1 -W2 -M do -s 1342 ${fixtures.sandkasten.tunnel}", timeout=60)
 
     with subtest("the API answers through the tunnel"):
         prod.wait_until_succeeds("curl -sf --max-time 5 http://${fixtures.sandkasten.tunnel}:8000/payload | grep -qx ${payload}", timeout=60)
