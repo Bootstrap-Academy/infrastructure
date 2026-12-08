@@ -25,6 +25,22 @@
     ];
   };
 
+  # WireGuard between the hosts over the private network (modules/private-tunnel.nix).
+  tunnel = {
+    prod = {
+      address = "10.23.2.2";
+      publicKey = "UswpZkWUP9wKNMfQpQUt5fdMPJr8nNaoF3dLs+sDIWk=";
+    };
+    sandkasten = {
+      address = "10.23.2.3";
+      publicKey = "DxkPYAibNezYarhFQG1Z1uuAQLQeD5Iz9avvCBVtbxY=";
+    };
+    test = {
+      address = "10.23.2.4";
+      publicKey = "MmQSWGmBK0JA9psxbVWFwv8Znh6KKDHLJ01APpHcYCQ=";
+    };
+  };
+
   ssh-key = {
     prod = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINO51jmJDWrG6eDLk7l0bEw4154r0jnvPyqug2aAMv4M";
   };

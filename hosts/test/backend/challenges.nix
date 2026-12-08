@@ -97,7 +97,7 @@ in
       };
 
       challenges.coding_challenges = {
-        sandkasten_url = "http://${env.host.sandkasten}:8000/";
+        sandkasten_url = "http://${env.tunnel.sandkasten.address}:8000/";
         max_concurrency = 2;
         timeout = 10; # seconds
         hearts = 2;

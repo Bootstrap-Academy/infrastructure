@@ -9,6 +9,7 @@
   imports = [
     ./backend
     ./firewall.nix
+    ./private-tunnel.nix
     ./sandbox.nix
     ./time-source.nix
   ];

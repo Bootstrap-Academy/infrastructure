@@ -1,7 +1,7 @@
 # An isolated sandbox on Test for the lesson engine's runner (docs/sandbox-hardening.md).
 # It runs the pinned Sandkasten with the hardening module on loopback, with the run limits
 # of the shared sandbox in ../sandkasten/sandkasten.nix; a time measured here is a lower bound there.
-# Nothing calls it yet: the coding workers of Test keep the shared sandbox at 10.23.0.3:8000.
+# Nothing calls it yet: the coding workers of Test keep the shared sandbox, reached through the private tunnel.
 { config, lib, ... }:
 
 let

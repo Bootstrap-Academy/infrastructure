@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # WireGuard between the hosts on the Hetzner private network. Services that talk plain HTTP across
 # that network (the Sandkasten API) are reached through this tunnel instead. Every peer pair has its
@@ -83,6 +88,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    # wg show for handshakes and pre-shared keys
+    environment.systemPackages = [ pkgs.wireguard-tools ];
+
     systemd.network = {
       netdevs."60-${cfg.interface}" = {
         netdevConfig = {

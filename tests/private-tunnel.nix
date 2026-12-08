@@ -96,7 +96,6 @@ let
     environment.systemPackages = with pkgs; [
       curl
       tcpdump
-      wireguard-tools
     ];
   };
 in
