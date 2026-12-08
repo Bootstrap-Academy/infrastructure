@@ -21,6 +21,12 @@ testers.runNixOSTest {
       pkgs.sqlite
     ];
     environment.etc."grafana-test-admin".text = "test-admin-password";
+    # The way back sets the role password from the file on fd 3, like the release's host script.
+    environment.etc."grafana-test-set-password.sql".text = ''
+      \set raw `cat <&3`
+      SELECT trim(both from replace(:'raw', E'\n', ''')) AS password \gset
+      ALTER ROLE "grafana" WITH PASSWORD :'password';
+    '';
 
     # Stands in for sops-nix: the role password file exists before PostgreSQL starts.
     systemd.services.grafana-test-secret = {
@@ -157,12 +163,12 @@ testers.runNixOSTest {
           assert get("/api/dashboards/uid/academy")["dashboard"]["panels"][0]["datasource"]["uid"] == "${uid}"
           healthy()
 
-      with subtest("way back: old system, grafana.db from the backup, postgresql-setup"):
+      with subtest("way back: old system, grafana.db from the backup, role password from the file"):
           machine.succeed("${base}/bin/switch-to-configuration test")
           write_password("old-password")
           machine.succeed("systemctl stop grafana.service")
           machine.succeed("install -m 0640 -o grafana -g grafana /root/backup/grafana.db /var/lib/grafana/data/grafana.db")
-          machine.succeed("systemctl restart postgresql-setup.service")
+          machine.succeed("runuser -u postgres -- psql -X -q -d postgres -v ON_ERROR_STOP=1 -f /etc/grafana-test-set-password.sql 3< ${passwordFile}")
           machine.succeed("systemctl start grafana.service")
           machine.wait_until_succeeds(f"{api}/api/health")
           assert machine.succeed("systemctl show -p MainPID --value postgresql").strip() == pg_pid
@@ -189,7 +195,7 @@ testers.runNixOSTest {
           login("newer-password", True)
           healthy()
 
-      with subtest("postgresql-setup with its stale credential is followed by the password unit"):
+      with subtest("restart of postgresql-setup (restarts PostgreSQL as well) is followed by the password unit"):
           machine.succeed("systemctl restart postgresql-setup.service")
           machine.wait_for_unit("grafana-postgres-password.service")
           login("old-password", False)

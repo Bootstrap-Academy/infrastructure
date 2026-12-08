@@ -62,8 +62,8 @@ in
       ];
     };
 
-    # Sets the role password from the current file without restarting PostgreSQL. postgresql-setup
-    # reads its credential copy from the last PostgreSQL start; Requires= restarts this unit after it.
+    # Sets the role password from the current file without restarting PostgreSQL (a restart of
+    # postgresql-setup restarts PostgreSQL too). Requires= runs this unit again after postgresql-setup.
     systemd.services.grafana-postgres-password = {
       description = "Set the Grafana PostgreSQL role password";
       requires = [ "postgresql-setup.service" ];
