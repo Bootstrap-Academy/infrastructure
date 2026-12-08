@@ -15,7 +15,10 @@ testers.runNixOSTest {
       self.inputs.impermanence.nixosModule
     ];
     virtualisation.memorySize = 2048;
-    environment.systemPackages = [ pkgs.curl ];
+    environment.systemPackages = [
+      pkgs.curl
+      pkgs.sqlite
+    ];
     environment.etc."grafana-test-admin".text = "test-admin-password";
 
     # Stands in for sops-nix: the role password file exists before PostgreSQL starts.
@@ -78,7 +81,8 @@ testers.runNixOSTest {
   testScript =
     { nodes, ... }:
     let
-      provisioned = "${nodes.machine.system.build.toplevel}/specialisation/provisioned";
+      base = nodes.machine.system.build.toplevel;
+      provisioned = "${base}/specialisation/provisioned";
     in
     ''
       import json
@@ -130,10 +134,14 @@ testers.runNixOSTest {
               "datasource": {"type": "grafana-postgresql-datasource", "uid": "${uid}"}}]}]}})
           healthy()
 
-      with subtest("release: new value written, switch to the provisioned datasource"):
-          pg_pid = machine.succeed("systemctl show -p MainPID --value postgresql").strip()
+      def release():
           write_password("new-password")
           machine.succeed("${provisioned}/bin/switch-to-configuration test")
+
+      with subtest("release: new value written, switch to the provisioned datasource"):
+          pg_pid = machine.succeed("systemctl show -p MainPID --value postgresql").strip()
+          machine.succeed("install -d -m 0700 /root/backup && sqlite3 'file:/var/lib/grafana/data/grafana.db?mode=ro' \".backup /root/backup/grafana.db\"")
+          release()
           machine.wait_for_unit("grafana-postgres-password.service")
           machine.wait_for_unit("grafana.service")
           machine.wait_until_succeeds(f"{api}/api/health")
@@ -146,6 +154,30 @@ testers.runNixOSTest {
           assert after["jsonData"]["database"] == "academy", after
           assert len(get("/api/datasources")) == 1
           assert get("/api/dashboards/uid/academy")["dashboard"]["panels"][0]["datasource"]["uid"] == "${uid}"
+          healthy()
+
+      with subtest("way back: old system, grafana.db from the backup, postgresql-setup"):
+          machine.succeed("${base}/bin/switch-to-configuration test")
+          write_password("old-password")
+          machine.succeed("systemctl stop grafana.service")
+          machine.succeed("install -m 0640 -o grafana -g grafana /root/backup/grafana.db /var/lib/grafana/data/grafana.db")
+          machine.succeed("systemctl restart postgresql-setup.service")
+          machine.succeed("systemctl start grafana.service")
+          machine.wait_until_succeeds(f"{api}/api/health")
+          assert machine.succeed("systemctl show -p MainPID --value postgresql").strip() == pg_pid
+          login("old-password", True)
+          login("new-password", False)
+          back = get("/api/datasources/uid/${uid}")
+          assert back["id"] == before["id"] and back["readOnly"] is False, back
+          healthy()
+
+      with subtest("release again after the way back"):
+          release()
+          machine.wait_for_unit("grafana-postgres-password.service")
+          machine.wait_until_succeeds(f"{api}/api/health")
+          login("old-password", False)
+          login("new-password", True)
+          assert get("/api/datasources/uid/${uid}")["readOnly"] is True
           healthy()
 
       with subtest("rotation: sops-nix restartUnits pick up the next value"):
