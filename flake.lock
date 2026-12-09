@@ -8,17 +8,17 @@
         "nixpkgs-clorinde": "nixpkgs-clorinde"
       },
       "locked": {
-        "lastModified": 1796704750,
-        "narHash": "sha256-ub3opqSOHPASpUU5JVH9t9/JqWTKBsffhYKwxPsT2sY=",
+        "lastModified": 1796821931,
+        "narHash": "sha256-FnWS7Ec7nhwrr4Ut42RdfiIMULAGEGt+WJc31WYTNnM=",
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "ce1040d13dd872b0f2033db2df2a81f392baf857",
+        "rev": "43d57e00adf2c72e6fdad8bc86cbba8bf2a9f566",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "backend",
-        "rev": "ce1040d13dd872b0f2033db2df2a81f392baf857",
+        "rev": "43d57e00adf2c72e6fdad8bc86cbba8bf2a9f566",
         "type": "github"
       }
     },
@@ -1872,17 +1872,17 @@
         "radicle-update": "radicle-update"
       },
       "locked": {
-        "lastModified": 1796704484,
-        "narHash": "sha256-sXRuWECRY/HedxwH0wVfTFXb0PPI5Kq2QV1sTdS2tEQ=",
+        "lastModified": 1796829864,
+        "narHash": "sha256-ffXq8MKibO28BaC2MgHfpHwgUh6RNK5FXkAWfEXMPww=",
         "owner": "Bootstrap-Academy",
         "repo": "sandkasten",
-        "rev": "8d932f07ee0d6100f1b893d232397678390c92db",
+        "rev": "26a0471c5563dd4fe67078975cdf37ef03a704fe",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "sandkasten",
-        "rev": "8d932f07ee0d6100f1b893d232397678390c92db",
+        "rev": "26a0471c5563dd4fe67078975cdf37ef03a704fe",
         "type": "github"
       }
     },
