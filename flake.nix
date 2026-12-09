@@ -18,7 +18,7 @@
     llm-ms.url = "github:Bootstrap-Academy/llm-ms/5d9b2202d0530646652fe2655ea843639c5a81ea";
 
     skills-ms.url = "github:Bootstrap-Academy/skills-ms/ec31e84cfc153ce2038ad92120e0e128b427fa76";
-    jobs-ms.url = "github:Bootstrap-Academy/jobs-ms/82be447971c71cf5af94a22a500baf3b47b9a591";
+    jobs-ms.url = "github:Bootstrap-Academy/jobs-ms/ee3556cf1dbfab9c47adfbb1f8b9234a59294ea3";
     events-ms.url = "github:Bootstrap-Academy/events-ms/bfd79078d735988f92118a49fceb71e890c839fb";
     challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/8192615215d43a28fd0d86aa6a1a73e416bfd936";
     backend.url = "github:Bootstrap-Academy/backend/43d57e00adf2c72e6fdad8bc86cbba8bf2a9f566";
