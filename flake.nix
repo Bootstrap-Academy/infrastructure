@@ -27,7 +27,8 @@
     jobs-ms-develop.url = "github:Bootstrap-Academy/jobs-ms/ee3556cf1dbfab9c47adfbb1f8b9234a59294ea3";
     events-ms-develop.url = "github:Bootstrap-Academy/events-ms/bfd79078d735988f92118a49fceb71e890c839fb";
     challenges-ms-develop.url = "github:Bootstrap-Academy/challenges-ms/8192615215d43a28fd0d86aa6a1a73e416bfd936";
-    backend-develop.url = "github:Bootstrap-Academy/backend/f611c9595afb46ca4bc416e12177f3555130a85f";
+    backend-develop.url = "github:Bootstrap-Academy/backend/b9dda390fbf1f9b7621771ef774c1f246d88dc0a";
+    sandkasten-develop.url = "github:Bootstrap-Academy/sandkasten/f3fa246b29a569d631a321c33dda78c351c84b86";
   };
 
   outputs =
@@ -75,7 +76,14 @@
         name: system:
         lib.nixosSystem {
           inherit system;
-          specialArgs = inputs // (extra-pkgs system) // { inherit inputs system name; };
+          specialArgs =
+            inputs
+            // (extra-pkgs system)
+            // {
+              inherit inputs system name;
+            }
+            # Test runs Sandkasten from its develop line; every other host keeps the pinned release.
+            // lib.optionalAttrs (name == "test") { sandkasten = inputs.sandkasten-develop; };
           modules = [
             disko.nixosModules.default
             impermanence.nixosModule
