@@ -39,6 +39,9 @@
     };
   };
 
+  # All SSH clients of this host speak hybrid post-quantum key exchange (modules/ssh.nix).
+  academy.ssh.postQuantumOnly = true;
+
   programs.ssh.knownHosts = {
     ${env.host.sandkasten}.publicKey =
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9cuV9YpdIQ3jowOPGOL8Y+a6zW7+2YjCOr0b7RQskn";
