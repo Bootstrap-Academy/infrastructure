@@ -701,17 +701,17 @@
         "uv2nix": "uv2nix_3"
       },
       "locked": {
-        "lastModified": 1796736486,
-        "narHash": "sha256-Upaf1/mm8T/7/tIOh/GRmMJ6e2vmPoXXbmvUXbO7yvc=",
+        "lastModified": 1796831116,
+        "narHash": "sha256-8ZlJO8WTlehuWShaWtf/tSz3zDbr097ubwIccOjk9DA=",
         "owner": "Bootstrap-Academy",
         "repo": "jobs-ms",
-        "rev": "82be447971c71cf5af94a22a500baf3b47b9a591",
+        "rev": "ee3556cf1dbfab9c47adfbb1f8b9234a59294ea3",
         "type": "github"
       },
       "original": {
         "owner": "Bootstrap-Academy",
         "repo": "jobs-ms",
-        "rev": "82be447971c71cf5af94a22a500baf3b47b9a591",
+        "rev": "ee3556cf1dbfab9c47adfbb1f8b9234a59294ea3",
         "type": "github"
       }
     },
