@@ -34,7 +34,28 @@ in
     };
   };
 
+  monitoring.grafanaPostgres = {
+    enable = true;
+    name = "prod-postgres-academy";
+    uid = "af2lqa12rucxsc";
+    database = "academy";
+    passwordFile = config.sops.secrets."grafana/postgres_password".path;
+    jsonData = {
+      postgresVersion = 1500;
+      maxOpenConns = 100;
+      maxIdleConns = 100;
+      maxIdleConnsAuto = true;
+      connMaxLifetime = 14400;
+    };
+  };
+
   environment.persistence."/persistent/data".directories = [ "/var/lib/grafana" ];
 
-  sops.secrets."grafana/postgres_password" = { };
+  sops.secrets."grafana/postgres_password" = {
+    owner = "grafana";
+    restartUnits = [
+      "grafana-postgres-password.service"
+      "grafana.service"
+    ];
+  };
 }

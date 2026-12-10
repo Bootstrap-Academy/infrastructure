@@ -111,6 +111,7 @@
           }).config.system.build.toplevel;
         grafana-key-migration = pkgs.callPackage ./scripts/grafana-key-migration.nix { };
         grafana-key-migration-tests = pkgs.callPackage ./tests/grafana-key-migration.nix { inherit self; };
+        grafana-postgres-tests = pkgs.callPackage ./tests/grafana-postgres.nix { inherit self; };
         alerting-rule-tests = import ./tests/alerting-rule-tests.nix { inherit pkgs lib; };
         alerting-tests = pkgs.callPackage ./tests/alerting.nix { inherit self; };
         private-lesson-header-tests = import ./tests/private-lesson-headers.nix { inherit self; };
@@ -133,6 +134,7 @@
             devShells
             self.checks.${pkgs.stdenv.hostPlatform.system}.sandbox-hardening
             self.packages.${pkgs.stdenv.hostPlatform.system}.grafana-key-migration-tests
+            self.packages.${pkgs.stdenv.hostPlatform.system}.grafana-postgres-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.profile-publication-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.profile-publication-config-tests
           ];
