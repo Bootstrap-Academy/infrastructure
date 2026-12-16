@@ -1,5 +1,6 @@
-# Prepared activation; deliberately not imported by hosts/prod/default.nix.
-# Follow docs/GRAFANA-KEY-MIGRATION.md; installing the key alone is insufficient.
+# Runtime encryption key for prod Grafana, imported by hosts/prod/default.nix.
+# Activate only after the database migration in docs/GRAFANA-KEY-MIGRATION.md;
+# the start guard refuses the key without the matching migration manifest.
 { config, ... }: {
   imports = [ ../../modules/grafana-runtime-key.nix ];
   monitoring.grafanaRuntimeKey = {
