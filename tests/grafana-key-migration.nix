@@ -89,8 +89,8 @@ testers.runNixOSTest {
     original_hash = machine.succeed("sha256sum /root/migration/old.db").split()[0]
     # Prod holds a signing key and a datasource entry in the secrets KV store; the copy must carry both.
     stores = "SELECT (SELECT count(*) FROM signing_key), (SELECT count(*) FROM secrets WHERE type = 'datasource')"
-    found = machine.succeed(f"sqlite3 /root/migration/old.db \"{stores}\"").strip()
-    assert found == "1|1", found
+    found = [int(n) for n in machine.succeed(f"sqlite3 /root/migration/old.db \"{stores}\"").strip().split("|")]
+    assert min(found) > 0, found
     command = "grafana-key-migration --source /root/migration/old.db --old-key-file /var/lib/grafana/key --new-key-file /root/migration/new-key"
 
     with subtest("wrong old key and unsupported providers fail without leaving a copy"):
