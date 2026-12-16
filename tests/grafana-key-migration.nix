@@ -1,12 +1,9 @@
 { self, testers, ... }:
 let
-  legacyKey = (
-    builtins.head (
-      builtins.match ''.*security.secret_key = "([^"]+)";.*'' (
-        builtins.readFile ../hosts/prod/grafana.nix
-      )
-    )
-  );
+  # Public NixOS default that prod used before the migration
+  # (https://github.com/NixOS/nixpkgs/commit/8129a2d1fa58534c855665faddd4608e19e7a0bb);
+  # scripts/grafana-key-migration.py accepts only this value as the old key.
+  legacyKey = "SW2YcwTIb9zpOOhoPsMm";
 in
 testers.runNixOSTest {
   name = "grafana-key-migration";
