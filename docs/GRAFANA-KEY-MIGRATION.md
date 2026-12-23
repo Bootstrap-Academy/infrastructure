@@ -1,9 +1,11 @@
 # Grafana-Runtime-Schlüssel: SEC-02
 
-Vorbereiteter Stand vom 03.10.2026. `hosts/prod/grafana-runtime-key.nix` ist **unimportiert**.
-Ein normaler Deploy schaltet die Migration nicht ein. Produktion wird erst nach eigenem
-Inhaber-Go für diesen Release aktiviert. `hosts/prod/grafana.nix` behält bis dahin den
-bisherigen Wert. Die Produktionsdatenbank wurde für diese Vorbereitung nicht gelesen.
+Vorbereitet am 03.10.2026. Seit dem 16.12.2026 importiert `hosts/prod/default.nix`
+`hosts/prod/grafana-runtime-key.nix`, und `hosts/prod/grafana.nix` setzt keinen eigenen
+Schlüssel mehr. Ohne diesen Import bricht die Auswertung ab, ein Rückfall auf den
+öffentlichen Altwert ist also nicht still möglich. Jedes Prod-System ab diesem Stand
+startet Grafana nur mit migrierter Datenbank und passendem Ready-Manifest: Der erste
+Deploy dieses Stands ist das Wartungsfenster unten und braucht eigenes Inhaber-Go.
 
 ## Vertrag und Grenzen
 
@@ -39,8 +41,8 @@ anschließendem `re-encrypt-data-keys`: Der OSS-Provider stellt keinen zweiten A
 ## Vorab bauen und prüfen
 
 Auf der vorgesehenen Mainbasis den vorhandenen normalen System-/Recoverystand festhalten.
-Den Kandidaten in einem eigenen Release-Worktree bauen, ausschließlich den Import
-`./grafana-runtime-key.nix` in `hosts/prod/default.nix` ergänzen. Alarmierung ist eine eigene
+Der Kandidat ist der Prod-Stand mit dem Import `./grafana-runtime-key.nix` in
+`hosts/prod/default.nix`. Alarmierung ist eine eigene
 Freischaltung: `./alerting.nix` nur übernehmen, wenn Root sie für diesen Release vorsieht.
 Die Grafana-Provisionierung daraus fügt `academy-prometheus` ohne Passwort hinzu;
 bestehende Datasources/Kontaktpunkte werden davon nicht ersetzt. Beide Imports zusammen
@@ -50,7 +52,7 @@ wurden für diese Vorbereitung ausgewertet und gebaut.
 set -euo pipefail
 nix build --no-link -L .#grafana-key-migration-tests
 nix build --no-link -L .#grafana-key-migration
-nix build --no-link -L .#grafana-key-activation # vorbereitet, mit beiden unimportierten Modulen
+nix build --no-link -L .#grafana-key-activation # Prod samt unimportierter Alarmierung
 nix build --no-link -L .#nixosConfigurations.prod.config.system.build.toplevel
 ```
 
@@ -74,7 +76,8 @@ Abnahme an den tatsächlichen Kandidaten. Keine neue Releaseautomatik einrichten
    `grafana-key-migration --help` und den exakt gebauten Kandidaten verwenden.
 2. Grafana stoppen und prüfen, dass MainPID/ControlPID beide null sind. Bei SQLite keine
    zweite Instanz laufen lassen. Ein privates Verzeichnis mit `umask 077` und Modus `0700`
-   anlegen, etwa `/var/backups/grafana-key/<release>`. Den vollständigen Grafana-Datenordner,
+   anlegen, auf Prod `/persistent/cache/grafana-key-<datum>/` (die Wurzel ist dort tmpfs,
+   `/var/backups` überlebt keinen Neustart). Den vollständigen Grafana-Datenordner,
    die alte INI und den GC-geschützten alten System-/Recoverybezug sichern. Die konsistente
    SQLite-Sicherung zusätzlich mit `sqlite3 DATENBANK '.backup …/old.db'` erzeugen und
    `PRAGMA integrity_check` prüfen. Altkey geschützt in `old.key` sichern; aus dem hier
@@ -89,10 +92,10 @@ Abnahme an den tatsächlichen Kandidaten. Keine neue Releaseautomatik einrichten
    set -euo pipefail
    umask 077
    grafana-key-migration \
-     --source /var/backups/grafana-key/RELEASE/old.db \
-     --output /var/backups/grafana-key/RELEASE/new.db \
-     --old-key-file /var/backups/grafana-key/RELEASE/old.key \
-     --new-key-file /var/backups/grafana-key/RELEASE/new.key
+     --source /persistent/cache/grafana-key-DATUM/old.db \
+     --output /persistent/cache/grafana-key-DATUM/new.db \
+     --old-key-file /persistent/cache/grafana-key-DATUM/old.key \
+     --new-key-file /persistent/cache/grafana-key-DATUM/new.key
    ```
 
    Erwartet: `migrated_copy`, vollständige Counts und `new.db.manifest.json`. Bei Fehlern
