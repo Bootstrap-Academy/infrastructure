@@ -12,7 +12,7 @@
     disko.url = "github:nix-community/disko";
     impermanence.url = "github:nix-community/impermanence";
     sandkasten = {
-      url = "github:Bootstrap-Academy/sandkasten/26a0471c5563dd4fe67078975cdf37ef03a704fe";
+      url = "github:Bootstrap-Academy/sandkasten/47f1254570217e351964f183b0726d30b77071ed";
       inputs.radicle-update.url = "github:Bootstrap-Academy/radicle-update/52d7120369f13918076855823fd042f540e8f97b";
     };
     llm-ms.url = "github:Bootstrap-Academy/llm-ms/5d9b2202d0530646652fe2655ea843639c5a81ea";
@@ -20,7 +20,7 @@
     skills-ms.url = "github:Bootstrap-Academy/skills-ms/ec31e84cfc153ce2038ad92120e0e128b427fa76";
     jobs-ms.url = "github:Bootstrap-Academy/jobs-ms/ee3556cf1dbfab9c47adfbb1f8b9234a59294ea3";
     events-ms.url = "github:Bootstrap-Academy/events-ms/bfd79078d735988f92118a49fceb71e890c839fb";
-    challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/8192615215d43a28fd0d86aa6a1a73e416bfd936";
+    challenges-ms.url = "github:Bootstrap-Academy/challenges-ms/2466b05b718d4bb5588baa05bcc6714c2db0a0d6";
     backend.url = "github:Bootstrap-Academy/backend/43d57e00adf2c72e6fdad8bc86cbba8bf2a9f566";
 
     skills-ms-develop.url = "github:Bootstrap-Academy/skills-ms/ec31e84cfc153ce2038ad92120e0e128b427fa76";
