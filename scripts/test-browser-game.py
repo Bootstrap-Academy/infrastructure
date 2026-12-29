@@ -49,6 +49,7 @@ HEADERS = {
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "origin-when-cross-origin",
     "Strict-Transport-Security": "max-age=31536000; includeSubdomains; preload",
+    "Alt-Svc": "clear",
 }
 COMPRESSION = """
     brotli on; brotli_static on; brotli_comp_level 5; brotli_min_length 256; brotli_types *;
@@ -279,6 +280,7 @@ def run(args):
                 status, fields, body = request(path, headers={"Origin": "https://test.bootstrap.academy"})
                 assert status == 200 and body == BACKEND, (path, status, body)
                 assert fields.get_all("Access-Control-Allow-Origin") == ["https://test.bootstrap.academy"], fields.items()
+                assert fields.get_all("Alt-Svc") == ['h3=":443"; ma=86400'], fields.items()
                 for field in ("Cross-Origin-Opener-Policy", "Cross-Origin-Embedder-Policy",
                               "Cross-Origin-Resource-Policy", "X-Robots-Tag", "Cache-Control"):
                     assert fields.get_all(field) is None, (path, field)

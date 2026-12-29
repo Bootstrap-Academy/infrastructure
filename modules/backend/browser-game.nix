@@ -6,6 +6,9 @@ let
   # below, raw bytes with 206 for ranges, no compression on the fly, and revalidation of every URL. Its service
   # worker (sw.js) does the versioning by the SHA-1 of each file.
   # No header of the API reaches the game, and none of these reaches another path of the host.
+  # HTTP/3 sends at most 64 KiB of a stream per round trip here (http3_stream_buffer_size), so the 27 MB module took
+  # 16 to 21 seconds against half a second over HTTP/2. A larger buffer costs memory for every path of the host, so
+  # the game sends browsers to HTTP/2 instead; the next answer of the API offers HTTP/3 again.
   headers = ''
     limit_except GET { deny all; }
     add_header_inherit off;
@@ -19,6 +22,7 @@ let
     more_set_headers "X-Frame-Options: DENY";
     more_set_headers "Referrer-Policy: origin-when-cross-origin";
     more_set_headers "Strict-Transport-Security: $hsts_header";
+    more_set_headers "Alt-Svc: clear";
   '';
   # Answers the file /spiel/ has chosen and checked. A location of its own, because nginx drops try_files in a
   # location whose `if` matched.
@@ -84,10 +88,6 @@ in
       "d ${cfg.root}/by-sha1 0755 root root -"
     ];
     environment.persistence."/persistent/cache".directories = [ cfg.root ];
-
-    # One round trip carries at most this much of an HTTP/3 stream. With the default of 64 KiB the 27 MB module took
-    # 16 to 21 seconds, over HTTP/2 half a second. QUIC reads it before it knows the virtual host, so it stands here.
-    services.nginx.appendHttpConfig = "http3_stream_buffer_size 2m;";
 
     services.nginx.virtualHosts.${config.academy.backend.domain}.locations = {
       "= /spiel".return = "308 /spiel/$is_args$args";
