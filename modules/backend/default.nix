@@ -1,5 +1,6 @@
 { lib, ... }: {
   imports = [
+    ./browser-game.nix
     ./coding-execution.nix
     ./feedback.nix
     ./internal-jwt-secrets.nix
