@@ -85,6 +85,10 @@ in
     ];
     environment.persistence."/persistent/cache".directories = [ cfg.root ];
 
+    # One round trip carries at most this much of an HTTP/3 stream. With the default of 64 KiB the 27 MB module took
+    # 16 to 21 seconds, over HTTP/2 half a second. QUIC reads it before it knows the virtual host, so it stands here.
+    services.nginx.appendHttpConfig = "http3_stream_buffer_size 2m;";
+
     services.nginx.virtualHosts.${config.academy.backend.domain}.locations = {
       "= /spiel".return = "308 /spiel/$is_args$args";
 
