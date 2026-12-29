@@ -26,6 +26,7 @@
     "scripts/test-postgres-startup-crash.py"
     "scripts/test-private-lesson-headers.py"
     "scripts/test-lesson-package-headers.py"
+    "scripts/test-browser-game.py"
     "scripts/profile-publication-guard.py"
     "tests/profile-publication-fixture.py"
   ];

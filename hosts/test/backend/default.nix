@@ -147,6 +147,7 @@ in
       host = config.academy.backend.domain;
     };
     privateContent.enable = true;
+    browserGame.enable = true;
     name = "Bootstrap Academy Test Instance";
     domain = "api.test.bootstrap.academy";
     frontend = "https://test.bootstrap.academy";

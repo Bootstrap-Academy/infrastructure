@@ -117,6 +117,7 @@
         private-lesson-header-tests = import ./tests/private-lesson-headers.nix { inherit self; };
         private-tunnel-tests = pkgs.callPackage ./tests/private-tunnel.nix { inherit self; };
         lesson-package-header-tests = import ./tests/lesson-package-headers.nix { inherit self; };
+        browser-game-tests = import ./tests/browser-game.nix { inherit self; };
         checks =
           let
             hosts = pkgs.linkFarm "checks-hosts" (
@@ -130,6 +131,7 @@
             self.packages.${pkgs.stdenv.hostPlatform.system}.private-lesson-header-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.private-tunnel-tests
             self.packages.${pkgs.stdenv.hostPlatform.system}.lesson-package-header-tests
+            self.packages.${pkgs.stdenv.hostPlatform.system}.browser-game-tests
             hosts
             devShells
             self.checks.${pkgs.stdenv.hostPlatform.system}.sandbox-hardening
