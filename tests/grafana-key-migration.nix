@@ -1,12 +1,9 @@
 { self, testers, ... }:
 let
-  legacyKey = (
-    builtins.head (
-      builtins.match ''.*security.secret_key = "([^"]+)";.*'' (
-        builtins.readFile ../hosts/prod/grafana.nix
-      )
-    )
-  );
+  # Public NixOS default that prod used before the migration
+  # (https://github.com/NixOS/nixpkgs/commit/8129a2d1fa58534c855665faddd4608e19e7a0bb);
+  # scripts/grafana-key-migration.py accepts only this value as the old key.
+  legacyKey = "SW2YcwTIb9zpOOhoPsMm";
 in
 testers.runNixOSTest {
   name = "grafana-key-migration";
@@ -82,11 +79,18 @@ testers.runNixOSTest {
     machine.wait_until_succeeds("curl -sf http://127.0.0.1:3000/api/health")
     machine.succeed(f"{fixture} seed")
     machine.succeed(f"{fixture} verify")
+    # Public JWKs are derived from the stored, encrypted signing keys.
+    jwks = "curl -sf http://127.0.0.1:3000/api/signing-keys/keys"
+    signing_keys = machine.succeed(jwks)
     machine.succeed("systemctl stop grafana")
     machine.succeed(f"{fixture} legacy {database} ${../scripts/grafana-key-migration.py}")
     machine.succeed(f"sqlite3 {database} '.backup /root/migration/old.db'")
     machine.succeed("sqlite3 /root/migration/old.db \"PRAGMA journal_mode=WAL;\"")
     original_hash = machine.succeed("sha256sum /root/migration/old.db").split()[0]
+    # Prod holds a signing key and a datasource entry in the secrets KV store; the copy must carry both.
+    stores = "SELECT (SELECT count(*) FROM signing_key), (SELECT count(*) FROM secrets WHERE type = 'datasource')"
+    found = [int(n) for n in machine.succeed(f"sqlite3 /root/migration/old.db \"{stores}\"").strip().split("|")]
+    assert min(found) > 0, found
     command = "grafana-key-migration --source /root/migration/old.db --old-key-file /var/lib/grafana/key --new-key-file /root/migration/new-key"
 
     with subtest("wrong old key and unsupported providers fail without leaving a copy"):
@@ -125,6 +129,7 @@ testers.runNixOSTest {
         machine.succeed("systemctl restart grafana")
         machine.wait_until_succeeds("curl -sf http://127.0.0.1:3000/api/health")
         machine.succeed(f"{fixture} verify")
+        assert machine.succeed(jwks) == signing_keys
         machine.fail("su -s /bin/sh nobody -c 'cat /var/lib/grafana/key'")
 
     with subtest("restore puts the original database and old key back together"):

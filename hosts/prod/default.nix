@@ -8,6 +8,7 @@
     ./firewall.nix
     ./glitchtip.nix
     ./grafana.nix
+    ./grafana-runtime-key.nix
     ./morpheushelper
     ./nginx.nix
     ./restic.nix
