@@ -14,6 +14,11 @@
     ./wireguard.nix
   ];
 
+  academy.backend.redisAuthentication = {
+    enable = true;
+    sopsFile = ./redis-auth.yml;
+  };
+
   # Normal production operation after the coordinated release is admitted.
   academy.releaseHold = false;
 
@@ -50,7 +55,8 @@
   };
 
   sops = {
-    # Post-quantum (ML-KEM-768 + X25519) host identity for this host's secrets.yml and grafana-runtime-key.yml.
+    # Post-quantum (ML-KEM-768 + X25519) host identity for this host's secrets.yml, grafana-runtime-key.yml and
+    # redis-auth.yml.
     # age recipients derived from the ed25519 host key are X25519 only.
     age.keyFile = "/persistent/cache/sops-nix/age-pq-key.txt";
     secrets = {
